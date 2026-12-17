@@ -8,8 +8,11 @@ export default function Navbar() {
     <nav className="h-16 bg-slate-900 text-white">
       <div className="max-w-6xl mx-auto h-full px-6 flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <Link to="/" className="text-xl font-bold">BIKE-HUB</Link>
-          <Link to="/bikes" className="text-slate-300 hover:text-white">Bikes</Link>
+          {/* Logged-out visitors only see the name: all other pages need a login */}
+          <Link to={user ? "/" : "/login"} className="text-xl font-bold">BIKE-HUB</Link>
+          {user && (
+            <Link to="/bikes" className="text-slate-300 hover:text-white">Bikes</Link>
+          )}
         </div>
 
         <div className="flex items-center gap-4">
@@ -18,7 +21,7 @@ export default function Navbar() {
               <Link to="/account" className="text-slate-300 hover:text-white">
                 Hi, {user.name.split(" ")[0]}
               </Link>
-              {/* After logout, protected pages send you to the login page by themselves */}
+              {/* After logout, every page sends you to the login page by itself */}
               <button
                 onClick={logout}
                 className="bg-slate-700 hover:bg-slate-600 px-4 py-1.5 rounded-lg text-sm"

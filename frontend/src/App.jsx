@@ -19,21 +19,19 @@ export default function App() {
     <div className={selected.length > 0 ? "pb-24" : ""}>
       <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/bikes" element={<Bikes />} />
-        <Route path="/bikes/:id" element={<BikeDetails />} />
-        <Route path="/compare" element={<Compare />} />
+        {/* PUBLIC pages: anyone can open these */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route
-          path="/account"
-          element={
-            <ProtectedRoute>
-              <Account />
-            </ProtectedRoute>
-          }
-        />
-        {/* Later phases: /marketplace, /sell (protected) ... */}
+
+        {/* PRIVATE pages: everything inside here needs a login */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/bikes" element={<Bikes />} />
+          <Route path="/bikes/:id" element={<BikeDetails />} />
+          <Route path="/compare" element={<Compare />} />
+          <Route path="/account" element={<Account />} />
+          {/* Later phases: /marketplace, /sell ... add them here too */}
+        </Route>
       </Routes>
       <CompareBar />
     </div>
